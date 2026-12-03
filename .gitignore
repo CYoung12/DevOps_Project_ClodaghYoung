@@ -1,9 +1,12 @@
 __pycache__/
 *.pyc
+*.pyo
 pynguin-report/
+venv/
 .venv/
 .coverage
 htmlcov/
 .pytest_cache/
 *.db
 .env
+.vscode/
