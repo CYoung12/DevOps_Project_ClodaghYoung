@@ -39,3 +39,38 @@ def test_4():
     var_0 = password_manager_.PasswordManager()
     assert var_0.min_length == 12
     assert var_0.check_special_character(password="Testing?") is True
+
+def test_short_password():
+    manager = password_manager_.PasswordManager()
+    assert manager.check_length("Test1!") is False
+
+
+def test_empty_password():
+    manager = password_manager_.PasswordManager()
+    result = manager.check_password_strength("")
+    assert not any(result.values())
+
+
+def test_missing_uppercase():
+    manager = password_manager_.PasswordManager()
+    assert manager.check_uppercase("testing12345!") is False
+
+
+def test_missing_lowercase():
+    manager = password_manager_.PasswordManager()
+    assert manager.check_lowercase("TESTING12345!") is False
+
+
+def test_missing_digit():
+    manager = password_manager_.PasswordManager()
+    assert manager.check_digit("TestingPassword!") is False
+
+
+def test_missing_special_character():
+    manager = password_manager_.PasswordManager()
+    assert manager.check_special_character("Testing123456") is False
+
+
+def test_exact_minimum_length():
+    manager = password_manager_.PasswordManager()
+    assert manager.check_length("Tester12345?") is True
