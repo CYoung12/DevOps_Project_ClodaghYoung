@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+pynguin-report/
+.venv/
+.coverage
+htmlcov/
+.pytest_cache/
+*.db
+.env
