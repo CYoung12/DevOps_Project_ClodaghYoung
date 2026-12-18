@@ -1,3 +1,5 @@
+import secrets
+import string
 
 class PasswordManager:
     """Manages password checking, generation and security."""
@@ -42,4 +44,25 @@ class PasswordManager:
             "special_character": special_character_check
         }   
 
-    
+    def generate_password(self, length=12):
+        """Generate a secure random password."""
+
+        if length < self.min_length:
+            raise ValueError("Password must be at least 12 characters.")
+
+        characters = (
+            string.ascii_letters
+            + string.digits
+            + string.punctuation
+        )
+
+        while True:
+            password = "".join(
+                secrets.choice(characters)
+                for _ in range(length)
+            )
+
+            result = self.check_password_strength(password)
+
+            if all(result.values()):
+                return password
