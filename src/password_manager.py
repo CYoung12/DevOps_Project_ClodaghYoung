@@ -1,5 +1,6 @@
 import secrets
 import string
+import hashlib
 
 class PasswordManager:
     """Manages password checking, generation and security."""
@@ -66,3 +67,11 @@ class PasswordManager:
 
             if all(result.values()):
                 return password
+
+    def hash_password(self, password):
+        """Hash a password using SHA-256."""
+        return hashlib.sha256(password.encode()).hexdigest()
+
+    def verify_password(self, password, stored_hash):
+        """Verify a password against its hash."""
+        return self.hash_password(password) == stored_hash
