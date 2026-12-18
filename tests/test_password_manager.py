@@ -3,6 +3,7 @@
 
 import sys
 import src.password_manager
+from src.password_manager import PasswordManager
 
 password_manager_ = sys.modules["src.password_manager"]
 
@@ -74,3 +75,26 @@ def test_missing_special_character():
 def test_exact_minimum_length():
     manager = password_manager_.PasswordManager()
     assert manager.check_length("Tester12345?") is True
+
+def test_generate_password_default_length():
+    manager = PasswordManager()
+    password = manager.generate_password()
+
+    assert len(password) == 12
+
+
+def test_generate_password_custom_length():
+    manager = PasswordManager()
+    password = manager.generate_password(20)
+
+    assert len(password) == 20
+
+
+def test_generate_password_strength():
+    manager = PasswordManager()
+    password = manager.generate_password()
+
+    assert any(c.isupper() for c in password)
+    assert any(c.islower() for c in password)
+    assert any(c.isdigit() for c in password)
+    assert any(not c.isalnum() for c in password)
