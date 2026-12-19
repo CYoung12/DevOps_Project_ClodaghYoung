@@ -1,0 +1,20 @@
+[project]
+name = "secure-password-manager"
+version = "0.1.0"
+description = "Secure password checking, generation and storage"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "pylint==4.2.0"]
+generation = ["pynguin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v"
+
+[tool.pylint.format]
+max-line-length = 100

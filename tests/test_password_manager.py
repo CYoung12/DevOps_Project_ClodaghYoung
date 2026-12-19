@@ -2,6 +2,7 @@
 # Tests refined to use appropriate password inputs.
 
 import sys
+import pytest
 import src.password_manager
 from src.password_manager import PasswordManager
 
@@ -118,3 +119,17 @@ def test_verify_incorrect_password():
     hashed = manager.hash_password("SecurePassword123!")
 
     assert not manager.verify_password("WrongPassword", hashed)
+
+def test_generate_password_too_short():
+    manager = PasswordManager()
+
+    with pytest.raises(ValueError):
+        manager.generate_password(5)
+
+
+def test_invalid_stored_hash():
+    manager = PasswordManager()
+
+    assert not manager.verify_password(
+        "SecurePassword123!", "invalid_hash"
+    )
