@@ -98,3 +98,23 @@ def test_generate_password_strength():
     assert any(c.islower() for c in password)
     assert any(c.isdigit() for c in password)
     assert any(not c.isalnum() for c in password)
+
+def test_hash_password():
+    manager = PasswordManager()
+    password = "SecurePassword123!"
+
+    assert manager.hash_password(password) != password
+
+
+def test_verify_correct_password():
+    manager = PasswordManager()
+    hashed = manager.hash_password("SecurePassword123!")
+
+    assert manager.verify_password("SecurePassword123!", hashed)
+
+
+def test_verify_incorrect_password():
+    manager = PasswordManager()
+    hashed = manager.hash_password("SecurePassword123!")
+
+    assert not manager.verify_password("WrongPassword", hashed)
