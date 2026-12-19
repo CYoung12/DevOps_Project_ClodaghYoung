@@ -1,6 +1,7 @@
+import hashlib
 import secrets
 import string
-import hashlib
+import hmac
 
 class PasswordManager:
     """Manages password checking, generation and security."""
@@ -69,9 +70,26 @@ class PasswordManager:
                 return password
 
     def hash_password(self, password):
-        """Hash a password using SHA-256."""
-        return hashlib.sha256(password.encode()).hexdigest()
+        """Generate a salted password hash."""
+        salt = secrets.token_bytes(16)
+
+        hashed = hashlib.pbkdf2_hmac(
+            "sha256", password.encode(), salt, 600000
+        )
+
+        return salt.hex() + ":" + hashed.hex()
 
     def verify_password(self, password, stored_hash):
-        """Verify a password against its hash."""
-        return self.hash_password(password) == stored_hash
+        """Verify a password against its stored hash."""
+        try:
+            salt_hex, hash_hex = stored_hash.split(":")
+            salt = bytes.fromhex(salt_hex)
+            expected = bytes.fromhex(hash_hex)
+        except ValueError:
+            return False
+
+        hashed = hashlib.pbkdf2_hmac(
+            "sha256", password.encode(), salt, 600000
+        )
+
+        return hmac.compare_digest(hashed, expected)
