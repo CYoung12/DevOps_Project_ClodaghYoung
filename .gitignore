@@ -7,3 +7,6 @@ htmlcov/
 .pytest_cache/
 *.db
 .env
+*.db-journal
+*.db-wal
+*.db-shm
