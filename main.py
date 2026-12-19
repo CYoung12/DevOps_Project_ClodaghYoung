@@ -47,7 +47,7 @@ def main():
 
                 last_generated_password = manager.generate_password(length)
 
-                print(f"Generated password: {last_generated_password}")
+                print("Password generated successfully. You can use it in option 3.")
 
             except ValueError as e:
                 print(e)
